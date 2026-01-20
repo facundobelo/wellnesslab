@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Lab by Swiss Medical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Parkinsans';
+            src: url('https://fonts.gstatic.com/s/parkinsans/v1/2sDbZGLVnGGJhnV2eNfitZ2Ks7jCCQ.woff2') format('woff2');
+            font-weight: 400 800;
+            font-display: swap;
+        }
+
+        :root {
+            --red-primary: #D32F2F;
+            --red-dark: #B71C1C;
+            --red-darker: #7F1D1D;
+            --red-light: #F5E6E5;
+            --beige: #F7F5F3;
+            --beige-warm: #EDE8E3;
+            --black: #1A1A1A;
+            --gray: #6B6B6B;
+            --gray-light: #9CA3AF;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Onest', sans-serif;
+            background-color: var(--beige);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(247, 245, 243, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 26px;
+            width: auto;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .logo img.swiss-medical {
+            height: 26px;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 28px;
+            height: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--black);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--beige);
+            z-index: 999;
+            padding: 6rem 2rem 2rem;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-size: 1.5rem;
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--red-primary);
+        }
+
+        .mobile-menu .btn-primary {
+            margin-top: 1rem;
+            text-align: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--red-primary);
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.2rem;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--red-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-cta {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 4rem;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .hero-label-line {
+            width: 40px;
+            height: 1px;
+            background: var(--red-primary);
+        }
+
+        .hero-label-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--red-primary);
+        }
+
+        .hero h1 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--red-primary);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.6s;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            border: 1px solid var(--black);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            filter: grayscale(10%);
+        }
+
+        .hero-float-card {
+            position: absolute;
+            background: var(--white);
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            opacity: 0;
+            animation: floatIn 0.8s ease forwards;
+        }
+
+        .hero-float-card.card-1 {
+            top: 10%;
+            right: -60px;
+            animation-delay: 1s;
+        }
+
+        .hero-float-card.card-2 {
+            bottom: 15%;
+            left: -40px;
+            animation-delay: 1.2s;
+        }
+
+        .float-card-number {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--red-primary);
+            line-height: 1;
+        }
+
+        .float-card-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--black);
+            padding: 3rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .stat-number {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number span {
+            color: var(--red-primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            letter-spacing: 0.05em;
+        }
+
+        /* Pillars Section */
+        .pillars {
+            padding: 8rem 4rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            max-width: 600px;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-label-line {
+            width: 30px;
+            height: 1px;
+            background: var(--red-primary);
+        }
+
+        .section-label-text {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--red-primary);
+        }
+
+        .section-header h2 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--beige-warm);
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--red-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-card:hover {
+            background: var(--beige);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .pillar-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .pillar-card:hover .pillar-icon img {
+            transform: scale(1.1);
+        }
+
+        .pillar-title {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .pillar-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 8rem 4rem;
+            background: var(--beige);
+        }
+
+        .programs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .program-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .program-card:hover .program-image img {
+            transform: scale(1.05);
+        }
+
+        .program-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--red-primary);
+            color: var(--white);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .program-content {
+            padding: 1.75rem;
+        }
+
+        .program-title {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .program-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--beige);
+        }
+
+        .program-format {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .program-link {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--red-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .program-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Popular items */
+        .program-popular {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--beige);
+        }
+
+        .program-popular-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .program-popular-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .program-popular-item {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.75rem;
+            background: var(--beige);
+            color: var(--black);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .program-popular-item:hover {
+            background: var(--red-primary);
+            color: var(--white);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 8rem 4rem;
+            background: var(--red-primary);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .benefits-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits .section-label-line {
+            background: var(--white);
+        }
+
+        .benefits .section-label-text {
+            color: var(--white);
+        }
+
+        .benefits h2 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 4rem;
+            max-width: 700px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+        }
+
+        .benefit-item {
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .benefit-number {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-title {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 4rem;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            padding: 3rem;
+            background: var(--beige);
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--beige-warm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Parkinsans', sans-serif;
+            font-weight: 600;
+            color: var(--red-primary);
+        }
+
+        .testimonial-info h4 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .testimonial-company {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 0.7rem;
+            color: var(--gray);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 4rem;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta h2 em {
+            font-style: normal;
+            color: var(--red-primary);
+        }
+
+        .cta p {
+            font-size: 1rem;
+            color: var(--gray-light);
+            max-width: 550px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: var(--white);
+            font-family: 'Onest', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input::placeholder {
+            color: var(--gray-light);
+        }
+
+        .contact-form input:focus {
+            outline: none;
+            border-color: var(--red-primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .contact-form button {
+            padding: 1rem 2rem;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            font-family: 'Onest', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        .contact-form button:hover {
+            background: var(--beige);
+            color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem;
+            background: var(--beige);
+            border-top: 1px solid var(--beige-warm);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-family: 'Parkinsans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--red-primary);
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--beige-warm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 6rem 2rem 4rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding-right: 0;
+            }
+
+            .hero-label {
+                justify-content: center;
+            }
+
+            .hero-description {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-cta-group {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 2rem;
+            }
+
+            .pillars, .programs, .benefits, .testimonials, .cta {
+                padding: 4rem 2rem;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="WellnessLab Logo.png" alt="WellnessLab">
+            <span class="logo-divider"></span>
+            <img src="Logo Swiss Medical.png" alt="Swiss Medical" class="swiss-medical">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#pilares">Pilares</a></li>
+            <li><a href="#programas">Programas</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#testimonios">Casos de éxito</a></li>
+        </ul>
+        <a href="#contacto" class="nav-cta">Quiero saber más</a>
+        <button class="menu-toggle" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#pilares" class="mobile-link">Pilares</a>
+        <a href="#programas" class="mobile-link">Programas</a>
+        <a href="#beneficios" class="mobile-link">Beneficios</a>
+        <a href="#testimonios" class="mobile-link">Casos de éxito</a>
+        <a href="#contacto" class="btn-primary mobile-link">Quiero saber más</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">
+                <span class="hero-label-line"></span>
+                <span class="hero-label-text">Wellness Corporativo</span>
+            </div>
+            <h1>Bienestar con <em>respaldo</em> médico</h1>
+            <p class="hero-description">Programas de bienestar integral diseñados científicamente para potenciar la salud y el compromiso de tus colaboradores.</p>
+            <div class="hero-cta-group">
+                <a href="#contacto" class="btn-primary">
+                    Quiero saber más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#programas" class="btn-secondary">Ver programas</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Wellness corporativo" class="hero-image">
+                <div class="hero-float-card card-1">
+                    <div class="float-card-number">+200</div>
+                    <div class="float-card-label">Empresas activas</div>
+                </div>
+                <div class="hero-float-card card-2">
+                    <div class="float-card-number">94%</div>
+                    <div class="float-card-label">Satisfacción</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">50<span>K+</span></div>
+            <div class="stat-label">Colaboradores impactados</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1.2<span>K</span></div>
+            <div class="stat-label">Charlas realizadas</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">85<span>%</span></div>
+            <div class="stat-label">Reducción ausentismo</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4.9<span>/5</span></div>
+            <div class="stat-label">Rating promedio</div>
+        </div>
+    </div>
+
+    <!-- Pillars Section -->
+    <section class="pillars" id="pilares">
+        <div class="section-header reveal">
+            <div class="section-label">
+                <span class="section-label-line"></span>
+                <span class="section-label-text">Ecosistema Wellness</span>
+            </div>
+            <h2>Tres pilares para el bienestar integral</h2>
+            <p>Un abordaje científico y humano que contempla todas las dimensiones del bienestar corporativo.</p>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card reveal">
+                <div class="pillar-icon">
+                    <img src="Bienestar fisico.png" alt="Bienestar Físico">
+                </div>
+                <h3 class="pillar-title">Bienestar Físico</h3>
+                <p class="pillar-desc">Activación física, nutrición, pausas activas y cuidado integral del cuerpo.</p>
+            </div>
+            <div class="pillar-card reveal">
+                <div class="pillar-icon">
+                    <img src="Bienestar emocional.png" alt="Bienestar Emocional">
+                </div>
+                <h3 class="pillar-title">Bienestar Emocional</h3>
+                <p class="pillar-desc">Gestión emocional, mindfulness, manejo del estrés y salud mental.</p>
+            </div>
+            <div class="pillar-card reveal">
+                <div class="pillar-icon">
+                    <img src="Bienestar intelectual.png" alt="Bienestar Intelectual">
+                </div>
+                <h3 class="pillar-title">Bienestar Intelectual</h3>
+                <p class="pillar-desc">Desarrollo cognitivo, aprendizaje continuo y estimulación mental.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programas">
+        <div class="programs-header">
+            <div class="section-header reveal">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    <span class="section-label-text">Nuestras Modalidades</span>
+                </div>
+                <h2>Tres opciones para estar mejor</h2>
+                <p>Cada modalidad combina evidencia científica con metodologías innovadoras para generar cambios reales y medibles.</p>
+            </div>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card reveal">
+                <div class="program-image">
+                    <img src="Chequeos medicos.png" alt="Chequeo médico">
+                    <span class="program-category">Chequeo Médico</span>
+                </div>
+                <div class="program-content">
+                    <h3 class="program-title">Chequeo Médico</h3>
+                    <p class="program-desc">Evaluaciones médicas integrales in-company. Detección temprana y seguimiento personalizado con tecnología de Swiss Medical.</p>
+                    <div class="program-meta">
+                        <span class="program-format">In-company</span>
+                    </div>
+                    <div class="program-popular">
+                        <div class="program-popular-title">Más solicitados</div>
+                        <div class="program-popular-list">
+                            <span class="program-popular-item">Skin Check</span>
+                            <span class="program-popular-item">Consultorio Oftalmológico</span>
+                            <span class="program-popular-item">Consultorio de Nutrición</span>
+                            <span class="program-popular-item">Ecografía Mamaria</span>
+                            <span class="program-popular-item">Análisis de Laboratorio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card reveal">
+                <div class="program-image">
+                    <img src="Charlas.png" alt="Charlas">
+                    <span class="program-category">Charla</span>
+                </div>
+                <div class="program-content">
+                    <h3 class="program-title">Charlas</h3>
+                    <p class="program-desc">Presentaciones con especialistas sobre temas de salud, bienestar y desarrollo personal. Formato ideal para grupos grandes.</p>
+                    <div class="program-meta">
+                        <span class="program-format">Presencial / Online</span>
+                    </div>
+                    <div class="program-popular">
+                        <div class="program-popular-title">Más solicitadas</div>
+                        <div class="program-popular-list">
+                            <span class="program-popular-item">Prevención de Cáncer de Mama</span>
+                            <span class="program-popular-item">Prevención del Estrés</span>
+                            <span class="program-popular-item">Alimentación Saludable</span>
+                            <span class="program-popular-item">Cómo Cuidarte Según tu Edad</span>
+                            <span class="program-popular-item">Salud Femenina en Cada Etapa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card reveal">
+                <div class="program-image">
+                    <img src="Experiencias.png" alt="Experiencias">
+                    <span class="program-category">Experiencia</span>
+                </div>
+                <div class="program-content">
+                    <h3 class="program-title">Experiencias</h3>
+                    <p class="program-desc">Sesiones prácticas e interactivas donde los participantes aprenden y aplican herramientas concretas de bienestar en tiempo real.</p>
+                    <div class="program-meta">
+                        <span class="program-format">Presencial / Online</span>
+                    </div>
+                    <div class="program-popular">
+                        <div class="program-popular-title">Más solicitadas</div>
+                        <div class="program-popular-list">
+                            <span class="program-popular-item">Masajes Express</span>
+                            <span class="program-popular-item">Educación Postural</span>
+                            <span class="program-popular-item">Primeros Auxilios y RCP</span>
+                            <span class="program-popular-item">Stretching</span>
+                            <span class="program-popular-item">Yoga</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="beneficios">
+        <div class="benefits-content">
+            <div class="section-label reveal">
+                <span class="section-label-line"></span>
+                <span class="section-label-text">Por qué Wellness Lab</span>
+            </div>
+            <h2 class="reveal">Resultados medibles que impactan en tu organización</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">01</div>
+                    <h3 class="benefit-title">Mayor engagement</h3>
+                    <p class="benefit-desc">Colaboradores más comprometidos gracias a una cultura de cuidado y bienestar genuino.</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">02</div>
+                    <h3 class="benefit-title">Employer branding</h3>
+                    <p class="benefit-desc">Posicioná a tu empresa como un empleador que prioriza la salud y el bienestar de su gente.</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">03</div>
+                    <h3 class="benefit-title">Programas personalizados</h3>
+                    <p class="benefit-desc">Diseñamos experiencias a medida según las necesidades y cultura de cada organización.</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">04</div>
+                    <h3 class="benefit-title">Respaldo médico</h3>
+                    <p class="benefit-desc">Toda la infraestructura y el expertise de Swiss Medical.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonios">
+        <div class="section-header reveal">
+            <div class="section-label">
+                <span class="section-label-line"></span>
+                <span class="section-label-text">Casos de Éxito</span>
+            </div>
+            <h2>Lo que dicen nuestros partners</h2>
+            <p>Empresas líderes confían en los programas de Swiss Medical para cuidar el bienestar de sus equipos.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <span class="testimonial-company">Tecnología</span>
+                <p class="testimonial-quote">"Implementar Wellness Lab transformó nuestra cultura organizacional. Los niveles de estrés bajaron significativamente y el engagement de los equipos mejoró de manera notable."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">MG</div>
+                    <div class="testimonial-info">
+                        <h4>María González</h4>
+                        <p>HR Director</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <span class="testimonial-company">Finanzas</span>
+                <p class="testimonial-quote">"Los chequeos preventivos in-company nos permitieron detectar situaciones de salud a tiempo. Es una inversión que se paga sola en reducción de licencias."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JP</div>
+                    <div class="testimonial-info">
+                        <h4>Juan Pablo Rodríguez</h4>
+                        <p>People & Culture Manager</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contacto">
+        <h2 class="reveal">Transformá el bienestar<br>de tu <em>organización</em></h2>
+        <p class="reveal">Dejanos tus datos y descubrí cómo Wellness Lab puede potenciar la salud y el compromiso de tus colaboradores.</p>
+        <form class="contact-form reveal">
+            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="tel" name="telefono" placeholder="Teléfono" required>
+            <button type="submit">Quiero saber más</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="WellnessLab Logo.png" alt="WellnessLab">
+                    <span class="logo-divider"></span>
+                    <img src="Logo Swiss Medical.png" alt="Swiss Medical" class="swiss-medical">
+                </div>
+                <p>Programas de bienestar corporativo respaldados por Swiss Medical.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Modalidades</h4>
+                <ul>
+                    <li><a href="#">Chequeos médicos</a></li>
+                    <li><a href="#">Charlas</a></li>
+                    <li><a href="#">Experiencias</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Casos de éxito</a></li>
+                    <li><a href="#">Guías descargables</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:wellnesslab@swissmedical.com.ar">wellnesslab@swissmedical.com.ar</a></li>
+                    <li><a href="#">Buenos Aires, Argentina</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Wellness Lab by Swiss Medical. Todos los derechos reservados.</p>
+            <p>Términos y condiciones · Política de privacidad</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
